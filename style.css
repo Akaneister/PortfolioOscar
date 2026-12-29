@@ -53,8 +53,9 @@ h2,h3,h4{letter-spacing:-0.02em;line-height:1.25}
 .section-title + .muted{margin:0;font-size:20px}
 
 /* Hero */
-.hero{min-height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;padding:0}
-.hero-inner{width:100%;text-align:center;padding:4vh 20px 12vh}
+.hero-ascii{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;padding:0}
+.hero-inner{position:relative;z-index:1;width:100%;text-align:center;padding:2vh 20px 26vh}
 .hero-title{
 	font-size:clamp(56px,13vw,148px);font-weight:700;letter-spacing:-0.045em;line-height:1.35;
 	margin:0 0 -0.2em;padding:0 0.06em 0.2em;
