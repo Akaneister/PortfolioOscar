@@ -39,7 +39,7 @@ img{max-width:100%;display:block}
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:0}
 .hero-inner{width:100%;text-align:center;padding:6vh 20px 16vh}
 .hero{overflow:visible}
-.hero-title{font-size: clamp(56px, 14vw, 140px);margin:0;line-height:1.22;letter-spacing:-0.4px;background:linear-gradient(90deg,var(--accent-1),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title{font-size: clamp(56px, 14vw, 140px);margin:0 0 -0.2em;padding:0 0.05em 0.2em;line-height:1.35;letter-spacing:-0.4px;background:linear-gradient(90deg,var(--accent-1),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{margin-top:70px;color:var(--muted);font-weight:600;font-size:30px}
 
 /* ABOUT */
