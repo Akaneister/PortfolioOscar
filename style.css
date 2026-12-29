@@ -90,6 +90,8 @@ h2,h3,h4{letter-spacing:-0.02em;line-height:1.25}
 .about-contact p{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
 .about-contact a{color:var(--accent-text)}
 .about-contact a:hover{text-decoration:underline}
+.about-contact .cv-link{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:999px;background:var(--accent-text);color:#fff;font-size:15px;font-weight:600;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.about-contact .cv-link:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,88,0,0.28)}
 .list-inline{padding-left:0;margin:0;list-style:none}
 .list-inline li{margin-bottom:6px}
 
