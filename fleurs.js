@@ -10,9 +10,9 @@
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const RAMP = "`.':,-~;=+*<>?|)ltfjrxnuvczXYUJCLQ0OZmwqpdbkhao#MW&8%B@$";
-	const PETAL = ['#ffe6cb', '#ffd3a3', '#ffbb73', '#ffa044', '#ff8519', '#f26c00'];
-	const STEM = ['#e3e9d0', '#c5d0a2', '#a3b472', '#84974e'];
-	const TIP = ['#d95300'];
+	const PETAL = ['#ffc68a', '#ffb263', '#ff9d3d', '#ff8a1f', '#fb7606', '#e86200'];
+	const STEM = ['#bccb94', '#a3b472', '#8b9f57', '#70843c'];
+	const TIP = ['#c94a00'];
 	const INK = [...PETAL, ...STEM, ...TIP];
 
 	const rand = (seed) => () => {
@@ -172,12 +172,12 @@
 				let l = lb[n];
 				// un pétale passe devant : on éclaircit celui de derrière pour les détacher
 				const near = Math.max(zb[n - 1] ?? -1e9, zb[n + 1] ?? -1e9, zb[n - SW] ?? -1e9, zb[n + SW] ?? -1e9);
-				if (near - zb[n] > edge) { gap++; l *= .3; }
+				if (near - zb[n] > edge) { gap++; l *= .5; }
 				cover++; sum += l; if (l > peak) { peak = l; k = kb[n]; }
 			}
 			let g, ink;
 			if (cover) {
-				if (gap > 1) continue;
+				if (gap > 2) continue;
 				g = clamp((sum / cover * .65 + peak * .35) * (.7 + .3 * Math.sqrt(cover / 4)) * 1.12);
 				ink = k === 2 ? INK.length - 1 : k === 1 ? 6 + Math.min(3, (g * 5) | 0) : Math.min(5, (g * 7.6) | 0);
 			} else {
@@ -187,16 +187,21 @@
 				g = .12 + R2[cell] * .3; ink = (R3[cell] * 3) | 0;
 			}
 			const flick = ((R3[cell] * 97 + tick * (R1[cell] < .16 ? 1 : 0)) % 7 | 0) - 3;
-			let glyph = clamp((3 + g ** .85 * (last - 6) + flick) | 0, 0, last), x = gx * CW, y = gy * CH, alpha = 1, scale = 1;
+			let glyph = clamp((cover ? 14 + g ** .8 * (last - 17) + flick : 3 + g * last * .7 + flick) | 0, 0, last), x = gx * CW, y = gy * CH, alpha = 1, scale = 1;
 			if (p > 0) {
-				// évaporation : le haut des fleurs part en premier, chaque caractère à son rythme
-				const q = clamp((p - (.06 + .3 * gy / GH + .26 * R1[cell])) / .32);
+				// évaporation : le sol et les tiges d'abord, puis les fleurs, chacun à son rythme
+				const low = clamp((H - y) / (H * .5));
+				const from = !cover ? .05 * R2[cell] : k === 1 ? .01 + .12 * low + .05 * R1[cell] : .03 + .07 * gy / GH + .13 * R1[cell];
+				const q = clamp((p - from) / (!cover ? .07 : k === 1 ? .12 : .21));
 				if (q >= 1) continue;
+				// fondu qui remonte depuis le bas : aucune coupure nette sous les fleurs
+				alpha = smooth(clamp((H - y - CH) / Math.min(H * .34, p * H * 1.5)));
+				if (alpha < .02) continue;
 				if (q > 0) {
 					const e = q * q * (1.6 - .6 * q), up = 90 + 210 * R2[cell];
 					y -= e * up;
 					x += e * (46 * Math.sin(y * .017 + t * .7 + R3[cell] * 2.4) + 70 * (R3[cell] - .5));
-					alpha = (1 - q) ** 1.35; scale = 1 - .35 * q;
+					alpha *= (1 - q) ** 1.2; scale = 1 - .35 * q;
 					glyph = (glyph * (1 - q * .85)) | 0;
 				}
 			}
@@ -204,7 +209,7 @@
 		}
 		if (!still) for (const [a, b, c, d] of dust) {
 			const life = (b + t * (.02 + .03 * c)) % 1, y = H - life * H * .55;
-			const alpha = Math.sin(Math.PI * life) * .75 * clamp(t / 3 - 1) * clamp(1 - p * 1.4);
+			const alpha = Math.sin(Math.PI * life) * .75 * clamp(t / 3 - 1) * clamp(1 - p * 3);
 			if (alpha > .02) stamp(2 + (d * 4 | 0), 8 + (c * 40 | 0), a * W + 26 * Math.sin(t * .5 + d * 9), y, alpha, 1);
 		}
 		ctx.globalAlpha = 1;
