@@ -1,1 +1,1 @@
-https://akaneister.github.io/portfolio/
+https://akaneister.github.io/PortfolioOscar/
